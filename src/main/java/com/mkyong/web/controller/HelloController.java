@@ -12,6 +12,7 @@ public class HelloController {
 
 	@RequestMapping(value = "/", method = RequestMethod.GET)
 	public String printWelcome(ModelMap model) {
+        Objects.requireNonNull(model, "model cannot be null");
 
 		model.addAttribute("message", "Spring 3 MVC Hello World");
 		return "hello";
